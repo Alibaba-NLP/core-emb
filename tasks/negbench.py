@@ -179,7 +179,7 @@ class NegbenchDataset(CompDataset):
         for text_idx, gt_img_id in enumerate(text_to_img_map):
             # Get similarity scores for this caption and find top-5 indices
             sim_scores = sims[text_idx]  # shape: (num_imgs,)
-            top_5_indices = torch.topk(sim_scores, k=5).indices
+            top_5_indices = torch.topk(sim_scores, k=min(5, len(img_ids))).indices
 
             # Get top-5 image ids
             top_5_img_ids = [img_ids[idx] for idx in top_5_indices]
